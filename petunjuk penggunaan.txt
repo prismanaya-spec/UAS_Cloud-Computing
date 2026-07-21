@@ -1,0 +1,33 @@
+PETUNJUK PENGGUNAAN WEBSITE PORTOFOLIO
+
+1. MENJALANKAN WEBSITE SECARA LOKAL
+   - Buka file "index.html" menggunakan browser (Chrome/Firefox/Edge)
+   - Website bisa langsung digunakan tanpa server khusus
+
+2. STRUKTUR FILE
+   - index.html  : Halaman utama website
+   - style.css   : Desain dan tata letak
+   - script.js   : Fungsi interaktif (animasi, scroll, dll)
+
+3. DEPLOYMENT KE GITHUB PAGES
+   a. Buat repository baru di GitHub (harus PUBLIC)
+   b. Upload semua file ke repository tersebut
+   c. Buka Settings > Pages > pilih branch "main" > Save
+   d. Tunggu 2-5 menit, website bisa diakses di:
+      https://[username].github.io/[nama-repo]/
+
+4. CARA MELAKUKAN UPDATE
+   a. Ubah salah satu konten di index.html
+   b. Commit dan push perubahan ke GitHub
+   c. Refresh URL publik, perubahan akan langsung terlihat
+
+5. FITUR WEBSITE
+   - Navigasi dengan animasi smooth
+   - Efek ripple saat klik menu
+   - Animasi section bergantian (pop-in, fade-slide, bounce-in, glow-in)
+   - Responsif untuk HP dan tablet
+   - Tema gelap elegan dengan aksen biru
+
+6. LAYANAN YANG DIGUNAKAN (GRATIS)
+   - GitHub Pages (hosting)
+   - GitHub (repository)

@@ -1,0 +1,654 @@
+/* ============================================
+   TEMA GELAP ELEGAN - FINAL
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #0A0A0A;
+    color: #F0F0F0;
+    line-height: 1.8;
+    scroll-behavior: smooth;
+}
+
+/* ===== SCROLL BAR ===== */
+::-webkit-scrollbar {
+    width: 5px;
+}
+::-webkit-scrollbar-track {
+    background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+    background: #4A9EFF;
+    border-radius: 10px;
+}
+
+/* ===== NAVIGASI ===== */
+header {
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(16px);
+    padding: 0.8rem 2rem;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(74, 158, 255, 0.1);
+}
+
+nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #4A9EFF;
+    letter-spacing: -0.5px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+nav a {
+    color: #888;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 0.9rem;
+    padding: 0.3rem 0;
+    position: relative;
+    transition: color 0.4s ease;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #4A9EFF;
+    transition: width 0.4s ease;
+    border-radius: 10px;
+}
+
+nav a:hover {
+    color: #FFFFFF;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ===== ACTIVE NAV LINK ===== */
+nav a.active {
+    color: #4A9EFF;
+}
+
+nav a.active::after {
+    width: 100%;
+}
+
+/* ===== SECTION ===== */
+.section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem 4rem;
+    min-height: 100vh;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== ANIMASI SECTION SAAT DIKLIK ===== */
+.section.pop-in {
+    animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.section.fade-slide {
+    animation: fadeSlide 0.7s ease forwards;
+}
+
+@keyframes fadeSlide {
+    0% {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.section.bounce-in {
+    animation: bounceIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) rotate(-3deg);
+    }
+    50% {
+        transform: scale(1.05) rotate(1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.section.glow-in {
+    animation: glowIn 0.7s ease forwards;
+}
+
+@keyframes glowIn {
+    0% {
+        opacity: 0;
+        filter: blur(10px) brightness(0.5);
+        transform: scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0) brightness(1);
+        transform: scale(1);
+    }
+}
+
+/* ===== RIPPLE EFFECT ===== */
+.nav-link {
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(74, 158, 255, 0.3);
+    transform: scale(0);
+    animation: rippleAnim 0.6s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes rippleAnim {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   HERO / BERANDA
+   ============================================ */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 8rem;
+    min-height: 100vh;
+    text-align: left;
+}
+
+.hero-content {
+    max-width: 800px;
+    width: 100%;
+}
+
+.badge {
+    display: inline-block;
+    color: #4A9EFF;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.hero h1 .greeting {
+    color: #666;
+    font-weight: 300;
+    font-size: 1.6rem;
+    display: block;
+    margin-bottom: 0.1rem;
+}
+
+.hero h1 .name {
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #4A9EFF, #7B61FF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 3.5rem;
+    display: inline-block;
+    white-space: nowrap;
+    letter-spacing: -0.5px;
+}
+
+.hero .subtitle {
+    font-size: 1.1rem;
+    color: #777;
+    margin-bottom: 1.8rem;
+    font-weight: 400;
+    margin-top: 0.5rem;
+}
+
+/* ===== HERO TEXT - RAPI ===== */
+.hero-text {
+    max-width: 600px;
+}
+
+.hero-text p {
+    color: #999;
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+    font-size: 1rem;
+    line-height: 1.9;
+    text-align: justify;
+    letter-spacing: 0.2px;
+}
+
+.hero-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* ============================================
+   PROFIL
+   ============================================ */
+
+.profil-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+}
+
+.profil-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    padding: 2rem 2.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    transition: all 0.4s ease;
+}
+
+.profil-card:hover {
+    border-color: rgba(74, 158, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.profil-card table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.profil-card td {
+    padding: 0.6rem 0.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    color: #CCC;
+}
+
+.profil-card td:first-child {
+    font-weight: 500;
+    color: #FFFFFF;
+    width: 75px;
+}
+
+.profil-card td:nth-child(2) {
+    width: 20px;
+    color: #4A9EFF;
+}
+
+.profil-desc {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.profil-desc h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 0.5rem;
+}
+
+.profil-desc p {
+    color: #999;
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 0.8rem;
+    text-align: justify;
+}
+
+/* ============================================
+   INFORMASI
+   ============================================ */
+
+h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.5px;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #4A9EFF, #6C63FF);
+    margin-top: 0.5rem;
+    border-radius: 10px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.8rem;
+}
+
+.info-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    padding: 2rem 1.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    transition: all 0.4s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(74, 158, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.info-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+}
+
+.info-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 1rem;
+}
+
+.info-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.info-card ul li {
+    padding: 0.4rem 0;
+    color: #999;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    padding-left: 1.2rem;
+    position: relative;
+    font-weight: 300;
+}
+
+.info-card ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: #4A9EFF;
+    font-weight: 700;
+}
+
+/* ============================================
+   KONTAK
+   ============================================ */
+
+.kontak-desc {
+    color: #888;
+    max-width: 600px;
+    margin-bottom: 2rem;
+    font-weight: 300;
+    line-height: 1.9;
+    text-align: justify;
+}
+
+.kontak-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    max-width: 700px;
+}
+
+.kontak-item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+}
+
+.kontak-item:hover {
+    border-color: rgba(74, 158, 255, 0.25);
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(4px);
+}
+
+.kontak-item .icon {
+    font-size: 1.5rem;
+    opacity: 0.8;
+}
+
+.kontak-item h4 {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.kontak-item p {
+    font-size: 0.95rem;
+    color: #F0F0F0;
+    font-weight: 400;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    margin-top: 2rem;
+}
+
+footer p {
+    font-size: 0.85rem;
+    color: #555;
+    font-weight: 300;
+}
+
+footer .footer-sub {
+    font-size: 0.75rem;
+    color: #333;
+    margin-top: 0.3rem;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+/* Tablet */
+@media (max-width: 768px) {
+    header {
+        padding: 0.6rem 1.2rem;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    nav ul {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 0.8rem;
+    }
+
+    .hero {
+        text-align: center;
+        padding-top: 7rem;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero h1 .greeting {
+        font-size: 1.3rem;
+    }
+
+    .hero h1 .name {
+        font-size: 2.5rem;
+        white-space: normal;
+    }
+
+    .hero-text {
+        max-width: 100%;
+    }
+
+    .hero-text p {
+        text-align: left;
+        padding: 0 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        padding: 0 0.5rem;
+    }
+
+    .profil-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kontak-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kontak-desc {
+        text-align: left;
+        padding: 0 0.5rem;
+    }
+
+    .section {
+        padding: 5rem 1.2rem 2.5rem;
+        min-height: auto;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    .profil-card {
+        padding: 1.5rem;
+    }
+
+    .profil-desc p {
+        text-align: left;
+    }
+}
+
+/* HP */
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .hero h1 .greeting {
+        font-size: 1.1rem;
+    }
+
+    .hero h1 .name {
+        font-size: 2rem;
+        white-space: normal;
+    }
+
+    .badge {
+        font-size: 0.6rem;
+    }
+
+    .hero-text p {
+        font-size: 0.9rem;
+        padding: 0 0.3rem;
+    }
+
+    .profil-card td:first-child {
+        width: 60px;
+        font-size: 0.85rem;
+    }
+
+    .profil-card td {
+        font-size: 0.85rem;
+    }
+
+    .kontak-item {
+        padding: 0.8rem 1rem;
+    }
+
+    .kontak-item p {
+        font-size: 0.85rem;
+    }
+
+    .kontak-desc {
+        font-size: 0.9rem;
+    }
+}
